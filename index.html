@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merry Christmas, my love</title>
+<meta name="claude:search" content="A romantic Christmas card website. The reader lights up a Christmas tree, two snowmen walk over from their house, Santa flies by and drops a gift holding a letter to Elbi and Tsega that says God Loves You, and the snowmen kiss, walk home and watch an animated story of Jesus on the sofa. The reader also plays a music-box Silent Night, reads a love letter written in Amharic, and opens four wrapped presents with small promises inside. Illustrated snowy night with a deep red sky, falling snow and a green gift section. Also: love letter page, digital Christmas card, holiday greeting.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito+Sans:wght@400;700&family=Noto+Serif+Ethiopic:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#8c1329;--deep:#5e0a1c;--snow:#fff3ec;--green:#0e4637;--gold:#ffd27a;--ink:#3d0a16}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--snow);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,52px)}
+h2{font-size:clamp(32px,5vw,46px)}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.pill{min-height:48px;padding:10px 24px;border-radius:99px;border:2px solid var(--snow);background:var(--snow);color:var(--red);font-weight:700}
+.pill.line{background:var(--deep);color:var(--snow)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+.hero{position:relative;min-height:max(100svh,740px);overflow:hidden;background:var(--red)}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.say{position:relative;z-index:1;text-align:center;padding:36px 20px 0;max-width:640px;margin:auto}
+.say p{text-wrap:balance;margin:10px auto 16px;max-width:30em}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media(max-width:480px){.row .pill{padding-inline:16px}}
+@media(min-width:1000px){
+ .say{position:absolute;left:5vw;top:15%;width:31vw;max-width:440px;text-align:left;padding:0;margin:0}
+ .say p{margin-inline:0}.row{justify-content:flex-start}
+}
+.bulb{fill:#4b7a62;transition:fill .4s}
+.glow,.halo{opacity:0;transition:opacity 1.6s}
+.star{fill:#b98d55;transition:fill .8s}
+.lit .bulb{fill:var(--c)}
+.lit .halo{opacity:.5}
+.lit .glow{opacity:1}
+.lit .star{fill:#ffe39a}
+
+
+.shut{fill:none;stroke:#3d0a16;stroke-width:2.500;stroke-linecap:round;opacity:0}.blush{fill:#ff8a9b;opacity:0}
+.kissing .eye{opacity:0}.kissing .shut{opacity:1}.kissing .blush{opacity:.7}
+#treeall,#cabin,#pair{cursor:pointer}#pair{outline:none}#pair:focus-visible{outline:3px solid #5e0a1c}
+.glow,#shade,#drop,#note,#santa,ellipse{pointer-events:none}
+#shade{opacity:.42;transition:opacity 1s}.lit #shade{opacity:0}
+
+#tv,#leave{cursor:pointer}#xmas{cursor:pointer;outline:none}#xmas:focus-visible{outline:3px solid #ffd27a}.ib{fill:#4b7a62;transition:fill .4s}.ih,.aura{opacity:0;transition:opacity .8s}.top{fill:#8d6b43;transition:fill .6s}.on .ib{fill:var(--c)}.on .ih{opacity:.5}.on .aura{opacity:1}.on .top{fill:#ffe39a}.film{font:27px "Berkshire Swash",Georgia,serif;fill:#fff3ec}.film2{font:14px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}.tap{font:700 17px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}.cap{font:13px "Nunito Sans",system-ui,sans-serif;fill:#fff}.hint{font:15px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}
+.nname{font:25px "Berkshire Swash",Georgia,serif;fill:#3d0a16}.nsmall{font:17px "Nunito Sans",system-ui,sans-serif;fill:#3d0a16}.nbig{font:33px "Berkshire Swash",Georgia,serif;fill:#8c1329}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.letter{background:var(--snow);color:var(--ink);padding:clamp(56px,8vw,104px) 20px}
+.letter div{max-width:35em;margin:auto}
+.letter h2{color:var(--red);margin-bottom:24px}
+.letter p{margin-bottom:1.1em;font-size:18px}
+.letter .sign{font:400 30px/1.2 "Berkshire Swash",Georgia,serif;color:var(--red);margin:28px 0 0}
+
+.letter,.letter h2,.letter .sign{font-family:"Noto Serif Ethiopic","Nyala","Ebrima",serif}
+.letter h2{font-weight:700;line-height:1.3}.letter p{line-height:1.8}.letter .sign{font-size:26px;font-weight:700;line-height:1.4}
+
+.gifts{background:var(--green);padding:clamp(56px,8vw,96px) 16px;text-align:center}
+.gifts>p{margin:10px 0 36px}
+#box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px;max-width:1100px;margin:auto}
+@media(min-width:900px){#box{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}}
+.gift{background:none;border:0;padding:0;border-radius:16px;display:flex;flex-direction:column;align-items:center}
+.gift svg{width:min(100%,190px);overflow:visible}
+.lid{transition:transform .6s cubic-bezier(.3,1.6,.5,1);transform-origin:100px 80px}
+.heart{opacity:0;transform:translateY(46px);transition:.6s .1s}
+.open .lid{transform:translate(34px,-46px) rotate(20deg)}
+.open .heart{opacity:1;transform:none}
+.gift b{display:block;font-size:19px;line-height:1.3}
+.note{min-height:9em;padding:12px 6px 0;max-width:16em}
+
+.end{background:var(--red);text-align:center;padding:0 20px 64px;overflow:hidden}
+.kiss{background:none;border:0;padding:0;display:block;margin:0 auto 12px;border-radius:20px}
+.kiss svg{display:block;width:210px}
+.end p{margin:12px auto 0;max-width:32em}
+.fly{position:fixed;z-index:6;pointer-events:none;width:26px;height:26px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero" id="hero">
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" role="group" aria-label="Two snowmen sharing a scarf beside a Christmas tree on a snowy night, with a warm cabin behind them">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#6f0d22"/><stop offset="1" stop-color="#d4525a"/></linearGradient>
+  <linearGradient id="sn" x2="0" y2="1"><stop offset="0" stop-color="#fff6f0"/><stop offset="1" stop-color="#f3c9c6"/></linearGradient>
+  <radialGradient id="warm"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  <g id="pine"><path d="M-7 0h14v-24h-14z" fill="#4a1420"/><path d="M0-190Q18-130 48-104Q34-100 26-102Q42-66 66-50Q50-44 38-47Q56-26 76-18Q0 2-76-18Q-56-26-38-47Q-50-44-66-50Q-42-66-26-102Q-34-100-48-104Q-18-130 0-190Z"/></g>
+  <g id="deer"><path d="M-14 6l-14 12M-8 8l-8 16M12 8l12 12M16 5l18 8" stroke="#4a2415" stroke-width="4" stroke-linecap="round"/><ellipse rx="22" ry="11" fill="#7a4327"/><path d="M-20 2Q-24-14-34-22L-24-28Q-14-16-8-8Z" fill="#7a4327"/><ellipse cx="-32" cy="-24" rx="10" ry="6.500" fill="#7a4327"/><path d="M-26-30q2-10-4-18M-26-38l8-6M-22-30q8-6 8-16" fill="none" stroke="#4a2415" stroke-width="2.500" stroke-linecap="round"/><circle cx="-33" cy="-26" r="1.600" fill="#1d0a08"/><circle cx="22" cy="-4" r="4.500" fill="#fff3ec"/><path d="M-17-9L-8 10" stroke="#c81f3d" stroke-width="4"/></g>
+ </defs>
+ <rect width="1200" height="800" fill="url(#sky)"/>
+ <circle cx="985" cy="215" r="62" fill="#ffe3d0"/><circle cx="967" cy="203" r="10" fill="#f6c9b8"/><circle cx="1002" cy="232" r="14" fill="#f6c9b8"/>
+ <path d="M0 560Q180 440 380 540T760 520T1200 500V800H0Z" fill="#c2505c"/>
+ <g fill="#8f2a3e"><use href="#pine" x="70" y="580"/><use href="#pine" x="180" y="570"/><use href="#pine" x="330" y="575"/><use href="#pine" x="790" y="570"/><use href="#pine" x="1130" y="560"/><use href="#pine" x="870" y="560"/></g>
+ <path d="M0 610Q260 530 560 600T1200 560V800H0Z" fill="#eeb1b0"/>
+ <!-- cabin -->
+ <g id="cabin"><ellipse cx="990" cy="600" rx="190" ry="90" fill="url(#warm)"/>
+  <rect x="1040" y="430" width="30" height="70" fill="#5a1a26"/><rect x="1035" y="424" width="40" height="12" rx="6" fill="#fff3ec"/>
+  <rect x="905" y="510" width="180" height="100" fill="#7a2a2c"/><path d="M1040 510h45v100h-45z" fill="#5e1c24"/>
+  <path d="M905 535h180M905 560h180M905 585h180" stroke="#5e1c24" stroke-width="3"/>
+  <path d="M880 522Q940 470 995 432Q1050 470 1110 522Q1100 534 1086 524L995 460L904 524Q890 534 880 522Z" fill="#fff3ec"/><path d="M906 522L995 460L1084 522Z" fill="#7a2a2c"/>
+  <rect x="925" y="540" width="44" height="40" fill="#ffd98a"/><path d="M947 540v40M925 560h44" stroke="#5e1c24" stroke-width="4"/>
+  <path d="M1000 610v-54q18-20 36 0v54z" fill="#3d0a16"/><circle cx="1018" cy="568" r="9" fill="none" stroke="#2f7a5c" stroke-width="5"/></g>
+ <path d="M0 670Q300 590 620 650T1200 620V800H0Z" fill="url(#sn)"/>
+ <!-- santa, flying left -->
+ <g id="santa" opacity="0">
+  <g fill="none" stroke="#ffd27a" stroke-width="2"><path d="M-34-10Q-90 4-168-14"/></g>
+  <use href="#deer" x="-92" y="0"/><use href="#deer" x="-158" y="-6"/><circle cx="-199" cy="-24" r="4.500" fill="#ff3b4e"/>
+  <path d="M14-16Q10-52 36-50Q62-46 52-12Z" fill="#7a4a2a"/><path d="M26-49l18 2-4 7-12-2z" fill="#ffd27a"/>
+  <path d="M-22-8Q-24-40-2-42Q20-40 20-8Z" fill="#e02a42"/><path d="M-10-36l-22 12 4 8 24-8z" fill="#e02a42"/><circle cx="-32" cy="-19" r="5" fill="#fff"/>
+  <circle cx="-4" cy="-50" r="12" fill="#f7c9ad"/><path d="M-17-50Q-20-28-4-28Q12-30 9-50Q-2-42-17-50Z" fill="#fff"/><circle cx="-10" cy="-53" r="1.800" fill="#3d0a16"/>
+  <path d="M-16-58Q-8-80 10-72Q24-66 22-54Q14-62 8-57Z" fill="#e02a42"/><rect x="-18" y="-62" width="28" height="7" rx="3.500" fill="#fff"/><circle cx="22" cy="-52" r="5" fill="#fff"/>
+  <path d="M-46-22Q-44-6-26-10L44-12Q50-34 64-34Q66 14 36 16H-20Q-44 14-46-22Z" fill="#0e6a4e"/><path d="M-26-10L44-12" stroke="#ffd27a" stroke-width="4"/>
+  <path d="M-16 16v10M30 16v10M-56 14Q-54 27-38 27H50Q62 27 62 18" fill="none" stroke="#ffd27a" stroke-width="4" stroke-linecap="round"/>
+ </g>
+ <!-- tree -->
+
+ <ellipse class="glow" cx="540" cy="540" rx="270" ry="260" fill="url(#warm)"/>
+ <g id="treeall">
+ <ellipse cx="560" cy="704" rx="150" ry="16" fill="#e0a5a8"/>
+ <rect x="522" y="660" width="36" height="44" fill="#5a1a26"/>
+ <g id="tree">
+  <path d="M540 500Q585 600 672 652Q640 684 606 668Q574 694 540 674Q506 694 474 668Q440 684 408 652Q495 600 540 500Z" fill="#0d4a39"/>
+  <path d="M540 420Q580 520 646 566Q616 594 586 578Q562 600 540 584Q518 600 494 578Q464 594 434 566Q500 520 540 420Z" fill="#14604a"/>
+  <path d="M540 340Q570 430 616 476Q592 500 568 486Q554 504 540 492Q526 504 512 486Q488 500 464 476Q510 430 540 340Z" fill="#1d7659"/>
+ </g>
+ <g id="bulbs"></g>
+ <circle class="glow" cx="540" cy="338" r="80" fill="url(#warm)"/>
+ <path class="star" d="M540 308l9 20 22 2-17 15 5 22-19-12-19 12 5-22-17-15 22-2z"/>
+ <!-- presents under the tree -->
+ <g><rect x="428" y="668" width="54" height="42" fill="#b81e38"/><path d="M449 668h12v42h-12z" fill="#ffd27a"/><rect x="488" y="684" width="42" height="30" fill="#fff3ec"/><path d="M505 684h8v30h-8z" fill="#b81e38"/></g>
+ </g>
+ <!-- snowmen -->
+ <g id="pair" role="button" tabindex="0" aria-label="Send the snowmen for their walk">
+ <ellipse cx="716" cy="737" rx="88" ry="12" fill="#e0a5a8"/>
+ <g id="s1"><path id="arm1" d="M650 692L622 672M631 678l-3-11" stroke="#5a2a1a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="678" cy="700" r="38" fill="#fff"/><path d="M646 721a38 38 0 0 0 70-22a46 46 0 0 1-70 22z" fill="#f3cfcc"/>
+  <circle cx="678" cy="640" r="27" fill="#fff"/>
+  <path d="M653 624h50v-6h-10v-30h-30v30h-10z" fill="#3d0a16"/><path d="M663 610h30v8h-30z" fill="#b81e38"/>
+  <g class="front"><g class="eye"><circle cx="678" cy="637" r="3" fill="#3d0a16"/><circle cx="693" cy="637" r="3" fill="#3d0a16"/></g><path class="shut" d="M673 636q5 5 10 0M688 636q5 5 10 0"/><circle class="blush" cx="672" cy="647" r="5"/><path d="M686 642l20 4-20 4z" fill="#f08a3c"/><path d="M676 653q8 6 15 1" fill="none" stroke="#3d0a16" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="684" cy="692" r="3.500" fill="#3d0a16"/><circle cx="684" cy="708" r="3.500" fill="#3d0a16"/></g>
+ </g>
+ <g id="s2"><path id="arm2" d="M778 696L792 668M788 677l-8-8" stroke="#5a2a1a" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="754" cy="705" r="33" fill="#fff"/><path d="M727 724a33 33 0 0 0 60-19a40 40 0 0 1-60 19z" fill="#f3cfcc"/>
+  <circle cx="754" cy="652" r="24" fill="#fff"/>
+  <path d="M730 644q2-32 24-32t24 32z" fill="#0e6a4e"/><rect x="727" y="638" width="54" height="10" rx="5" fill="#fff3ec"/><circle cx="754" cy="609" r="8" fill="#fff3ec"/>
+  <g class="front"><g class="eye"><circle cx="742" cy="655" r="3" fill="#3d0a16"/><circle cx="755" cy="655" r="3" fill="#3d0a16"/></g><path class="shut" d="M737 654q5 5 10 0M750 654q5 5 10 0"/><circle class="blush" cx="763" cy="664" r="5"/><path d="M748 659l-18 4 18 3z" fill="#f08a3c"/><path d="M742 669q7 5 13 0" fill="none" stroke="#3d0a16" stroke-width="2.500" stroke-linecap="round"/>
+  <circle cx="749" cy="699" r="3.500" fill="#3d0a16"/><circle cx="749" cy="714" r="3.500" fill="#3d0a16"/></g>
+ </g>
+ <g id="scarf"><path d="M655 662q22 14 46 2q18 14 32 10q22 10 42-2" fill="none" stroke="#c81f3d" stroke-width="13" stroke-linecap="round"/>
+ <path class="front" d="M664 668l-5 34M771 677l6 28" stroke="#c81f3d" stroke-width="12"/><path id="tail" opacity="0" d="M700 668l-6 40M732 672l5 34" stroke="#a81733" stroke-width="12"/></g>
+ <path class="glow" d="M716 612c-20-14-13-29-3-27q3 1 3 5q0-4 3-5c10-2 17 13-3 27z" fill="#ffe3d0"/>
+ <g id="love"></g>
+ </g>
+ <path d="M0 760Q300 710 600 752T1200 735V800H0Z" fill="#fff3ec"/>
+ <rect id="shade" width="1200" height="800" fill="#24030e"/>
+ <g id="drop" opacity="0"><path d="M-24-34h48V0h-48z" fill="#ffd27a"/><path d="M14-34h10V0H14z" fill="#d9a548"/><path d="M-5-34H5V0H-5z" fill="#c81f3d"/>
+  <g id="droplid"><path d="M0-44Q-22-64-24-52Q-22-43 0-44Q22-43 24-52Q22-64 0-44Z" fill="#c81f3d"/><path d="M-28-45h56v12h-56z" fill="#ffe0a0"/><path d="M-5-45H5v12H-5z" fill="#c81f3d"/></g></g>
+ <g id="note" opacity="0"><ellipse rx="230" ry="180" fill="url(#warm)"/>
+  <path d="M-128-88h262v188h-262z" fill="#5e0a1c" opacity=".25"/><path d="M-134-94h268V94h-268z" fill="#fffaf4"/><path d="M-124-84h248V84h-248z" fill="none" stroke="#e0b25c" stroke-width="2"/>
+  <text y="-56" text-anchor="middle" class="nsmall">A letter from God</text><text y="-22" text-anchor="middle" class="nname">Elbi and Tsega</text><text y="17" text-anchor="middle" class="nbig">God Loves You</text>
+  <path transform="translate(0 55) scale(1.2)" d="M0 14C-20 0-13-15-3-13q3 1 3 5q0-4 3-5c10-2 17 13-3 27z" fill="#c81f3d"/></g>
+ <!-- movie night, inside the house -->
+ <g id="room" display="none"><rect width="1200" height="800" fill="#4a0b1c"/><path d="M0 690h1200v110H0z" fill="#7a3a26"/><path d="M0 682h1200v12H0z" fill="#fff3ec" opacity=".7"/>
+  <g id="cosy">
+   <g transform="translate(300 0)"><path d="M-90 500H90V690H-90z" fill="#a8483f"/><path d="M-102 484H102v20H-102z" fill="#fff3ec"/><path d="M-55 690V590Q0 545 55 590V690z" fill="#24030e"/><path id="fire" d="M-34 688Q-44 640-14 616Q-10 640 2 602Q34 636 36 688z" fill="#ff9a3c"/><path d="M-16 688Q-18 660 0 640Q20 664 16 688z" fill="#ffe39a"/>
+    <path d="M-62 504h22v34q12 4 10 16h-32z" fill="#c81f3d"/><path d="M42 504h22v34q12 4 10 16H42z" fill="#0e6a4e"/><path d="M-65 502h28v10h-28zM39 502h28v10H39z" fill="#fff"/></g>
+   <g id="xmas" class="on" role="button" tabindex="0" aria-label="Switch the little tree's lights"><ellipse class="aura" cy="-95" rx="150" ry="140" fill="url(#warm)"/><use href="#pine" fill="#1d7659"/><g id="xbulbs"></g><path class="top" d="M0-212l6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1z"/></g>
+   <ellipse id="tvglow" cy="430" rx="260" ry="190" fill="url(#warm)"/>
+   <path d="M-110 520h220v26h-220z" fill="#7a2a2c"/><path d="M-20 500h40v22h-40z" fill="#1a0409"/>
+   <rect x="-148" y="322" width="296" height="182" rx="10" fill="#1a0409"/>
+   <svg id="tv" x="-138" y="332" width="276" height="162" viewBox="0 0 276 162">
+    <rect width="276" height="162" fill="#2b0a16"/>
+    <g id="film"></g>
+    <g id="play"><rect id="dark" width="276" height="162" fill="#2b0a16"/><circle cx="138" cy="72" r="30" fill="#fff3ec"/><path d="M129 56l26 16-26 16z" fill="#c81f3d"/><text x="138" y="130" text-anchor="middle" class="tap">Tap to play the movie</text></g>
+   </svg>
+   <ellipse cy="744" rx="230" ry="25" fill="#c81f3d"/><ellipse cy="744" rx="205" ry="18" fill="none" stroke="#ffd27a" stroke-width="4"/>
+   <g id="h1"><circle cx="-38" cy="606" r="34" fill="#fff"/><path d="M-72 586h68v-8h-13v-38h-42v38h-13z" fill="#24030e"/><path d="M-59 566h42v12h-42z" fill="#c81f3d"/></g>
+   <g id="h2"><circle cx="34" cy="612" r="30" fill="#fff"/><path d="M4 602Q6 562 34 562T64 602z" fill="#0e6a4e"/><rect x="0" y="594" width="68" height="13" rx="6" fill="#fff3ec"/><circle cx="34" cy="558" r="10" fill="#fff3ec"/></g>
+   <path d="M-68 636Q-2 656 62 638" fill="none" stroke="#c81f3d" stroke-width="18" stroke-linecap="round"/>
+   <path d="M-128 660Q-128 640-108 640H108Q128 640 128 660V744H-128z" fill="#14604a"/><path d="M0 642V744" stroke="#0d4a39" stroke-width="3"/><rect x="-152" y="672" width="38" height="76" rx="14" fill="#1d7659"/><rect x="114" y="672" width="38" height="76" rx="14" fill="#1d7659"/>
+   <path d="M118 642h30l-5 32h-20z" fill="#fff3ec"/><path d="M128 642h9l-2 32h-6z" fill="#c81f3d"/><g fill="#ffe39a"><circle cx="122" cy="640" r="7"/><circle cx="133" cy="636" r="8"/><circle cx="144" cy="640" r="7"/></g>
+   <g id="leave" role="button" tabindex="0" aria-label="Go back outside"><rect x="-82" y="758" width="164" height="36" rx="18" fill="#24030e"/><text y="781" text-anchor="middle" class="hint">Go back outside</text></g>
+  </g></g>
+</svg>
+<div class="say">
+ <h1>Merry Christmas, my love</h1>
+ <p>I made you a little corner of Christmas. Tap the tree to light it, then watch the little house and the sky.</p><span class="sr" id="said" aria-live="polite"></span>
+ <div class="row"><button class="pill" id="light" aria-pressed="false">Light the tree</button><button class="pill line" id="music" aria-pressed="false">Play music</button></div>
+</div>
+</header>
+
+<main>
+<section class="letter" lang="am" aria-label="ደብዳቤ"><div>
+ <p>ሰላም የኔ ቆንጆ፣</p>
+ <p>እንኳን ለገና በዓል በሰላም አደረሰሽ ፍቅር ❤️</p>
+ <p>ደብዳቤ እጽፍልሻለሁ ብዬ ቃል ገብቼልሽ ነበር። በእስክሪብቶ የተጻፈ ባይሆንም፣ ይኸው ቃሌን ጠብቄያለሁ።</p>
+ <p>እንዲህ ዓይነት ነገር መጻፍ ብዙም አልችልበትም፤ ግን አንድ ነገር ልንገርሽ፦ አንቺ በሕይወቴ ውስጥ ስላለሽ በጣም ደስተኛ ነኝ።</p>
+ <p>ሳቅሽን እወደዋለሁ። ሳወራሽ ከልብሽ ስለምትሰሚኝ አመሰግንሻለሁ። ቀኑ ከብዶኝ ብውል እንኳ ካንቺ ጋር ትንሽ ሳወራ ቅልል ይለኛል።</p>
+ <p>በዓሉ የሰላምና የደስታ ይሁንልሽ። ገና ብዙ በዓላትን አብረን እናሳልፋለን።</p>
+ <p class="sign">እወድሻለሁ ❤️</p>
+</div></section>
+
+
+
+<section class="gifts">
+ <h2>Four presents, all yours</h2>
+ <p>Tap each one to unwrap it.</p>
+ <div id="box"></div>
+</section>
+</main>
+
+<footer class="end">
+ <button class="kiss" id="kiss" aria-label="Kiss under the mistletoe">
+ <svg viewBox="0 0 210 190"><path d="M105 0v70" stroke="#ffd27a" stroke-width="4"/>
+  <g fill="#1d7659"><path d="M105 78Q50 70 22 120Q74 132 105 78Z"/><path d="M105 78Q160 70 188 120Q136 132 105 78Z"/><path d="M105 78Q66 118 84 176Q122 140 105 78Z"/></g><path d="M105 78Q144 118 126 176Q88 140 105 78Z" fill="#2b9170"/>
+  <g fill="#fff3ec"><circle cx="92" cy="98" r="11"/><circle cx="116" cy="94" r="11"/><circle cx="105" cy="114" r="11"/></g>
+  <path d="M105 80Q70 40 64 66Q66 88 105 80Q144 88 146 66Q140 40 105 80Z" fill="#e8304f"/></svg></button>
+ <h2>Meet me under the mistletoe</h2>
+ <p>Tap it for a kiss. I owe you the real one.</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ---- Edit the four presents here ----
+const gifts=[
+ ['Dinner, your pick','You choose the place. I won’t say “I don’t mind, you decide.”','#b81e38','#ffd27a'],
+ ['One movie night','Your movie, your snacks, your blanket. I’ll share if you let me.','#fff3ec','#b81e38'],
+ ['A whole day together','No plans except you and me.','#ffd27a','#8c1329'],
+ ['Unlimited hugs','No expiry date. Use them as often as you like.','#e87a86','#fff3ec']];
+
+$('box').innerHTML=gifts.map((g,i)=>`<button class="gift" data-i="${i}" aria-expanded="false"><svg viewBox="0 0 200 200" aria-hidden="true">
+<ellipse cx="100" cy="188" rx="84" ry="9" fill="#08332a"/>
+<path d="M30 90h140v98H30z" fill="${g[2]}"/><path d="M140 90h30v98h-30z" fill="#000" opacity=".12"/><path d="M88 90h24v98H88z" fill="${g[3]}"/>
+<g class="lid"><path d="M100 64Q50 20 44 46Q46 70 100 64Q154 70 156 46Q150 20 100 64Z" fill="${g[3]}"/><rect x="22" y="64" width="156" height="32" rx="4" fill="${g[2]}"/><path d="M22 90h156v6H22z" fill="#000" opacity=".14"/><path d="M88 64h24v32H88z" fill="${g[3]}"/></g><path class="heart" d="M100 74C50 40 66 4 88 8Q99 11 100 22Q101 11 112 8C134 4 150 40 100 74Z" fill="#ff5a72"/></svg>
+<span class="note" aria-live="polite">Tap to open</span></button>`).join('');
+$('box').onclick=e=>{const b=e.target.closest('.gift');if(!b||b.classList.contains('open'))return;
+ const g=gifts[b.dataset.i];b.classList.add('open');b.ariaExpanded='true';
+ b.querySelector('.note').innerHTML=`<b>${g[0]}</b>${g[1]}`;};
+
+// tree lights, strung along each tier
+const cols=['#ffd27a','#ff6b7d','#fff3ec','#7fe0c0'],pts=[];
+for(const [y,w,n] of [[432,24,3],[466,54,4],[528,44,4],[558,82,6],[614,66,5],[648,108,7]])
+ for(let i=0;i<n;i++){const t=i/(n-1)*2-1;pts.push([540+t*w,y+10*(1-t*t)]);}
+$('bulbs').innerHTML=pts.map(([x,y],i)=>`<g style="--c:${cols[i%4]}"><circle class="halo" cx="${x}" cy="${y}" r="13" fill="${cols[i%4]}" style="transition-delay:${i*45}ms"/><circle class="bulb" cx="${x}" cy="${y}" r="5.500" style="transition-delay:${i*45}ms"/></g>`).join('');
+const lights=on=>{$('hero').classList.toggle('lit',on);$('light').textContent=on?'Dim the lights':'Light the tree';$('light').ariaPressed=on;};
+
+// ---- The film: 18 scenes of 25 seconds. Each has two captions, a drawing and a carol ----
+const SC=25000,skin='#8a5636';
+const P=(x,y,c,o={})=>`<g transform="translate(${x} ${y}) scale(${(o.flip?-1:1)*(o.s||1)} ${(o.s||1)*(o.kneel?.74:1)})">${o.wing?'<path d="M-4-26Q-30-50-28-18Q-16-8-4-16zM4-26Q30-50 28-18Q16-8 4-16z" fill="#fff" opacity=".92"/>':''}${o.veil?`<path d="M-9-20Q-10-45 0-45T9-20z" fill="${o.veil}"/>`:''}<path d="M-11 0Q-8-31 0-31T11 0z" fill="${c}"/><path d="M3-30Q9-16 11 0H4z" fill="#000" opacity=".15"/><circle cy="-36" r="5.800" fill="${skin}"/><circle cx="2.500" cy="-37" r=".9" fill="#1a0409"/>${o.beard?'<path d="M-5-35Q0-22 5.500-34Q0-31-5-35z" fill="#3a2015"/>':''}${o.crown?'<path d="M-6-40v-8l3 4 3-5 3 5 3-4v8z" fill="#ffd27a"/>':''}${o.gift?`<rect x="6" y="-23" width="9" height="8" fill="${o.gift}"/>`:''}${o.staff?'<path d="M13 0V-42Q13-50 7-47" fill="none" stroke="#c99a5b" stroke-width="2"/>':''}${o.halo?'<ellipse cy="-46" rx="7" ry="2.500" fill="none" stroke="#ffe39a" stroke-width="1.800"/>':''}</g>`;
+const donkey='<path d="M-14-10V0M-8-10V0M9-10V0M14-10V0" stroke="#6b5a55" stroke-width="3.500"/><ellipse cy="-15" rx="19" ry="8" fill="#85726c"/><path d="M12-19L23-34l8 6-11 16z" fill="#85726c"/><path d="M23-32l-2-10M27-31l3-9" stroke="#85726c" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="-28" r="1" fill="#1a0409"/><path d="M-18-17l-5 9" stroke="#6b5a55" stroke-width="2"/>';
+const camel='<path d="M-14-20V0M-8-20V0M9-20V0M14-20V0" stroke="#a87440" stroke-width="3.500"/><path d="M-20-22Q-16-32-7-32Q0-46 8-32Q18-32 19-22Q0-12-20-22z" fill="#c08a50"/><path d="M15-25Q27-22 27-42" fill="none" stroke="#c08a50" stroke-width="6"/><path d="M23-47h9q5 1 5 6H24z" fill="#c08a50"/><circle cx="30" cy="-44" r="1" fill="#1a0409"/>';
+const sheep=(x,y,f=1)=>`<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M-5-4V0M5-4V0" stroke="#3a2a2a" stroke-width="2"/><ellipse cy="-8" rx="10" ry="6.500" fill="#fff"/><circle cx="10" cy="-10" r="3.800" fill="#3a2a2a"/></g>`;
+const house=(x,w,h,lit=1)=>`<g transform="translate(${x} 126)"><path d="M0 0V${-h}H${w}V0z" fill="#b99064"/><path d="M${w*.72} 0V${-h}H${w}V0z" fill="#8f6b48"/><path d="M-2 ${-h}h${w+4}v-5H-2z" fill="#d8b283"/><rect x="${w*.2}" y="${-h+9}" width="9" height="11" fill="${lit?'#ffe39a':'#3a2a2a'}"/></g>`;
+const palm=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 0Q5-24 0-46" fill="none" stroke="#5a3a24" stroke-width="4"/><path d="M0-46Q-18-56-24-38Q-12-46 0-46Q-10-32-14-26Q0-34 0-46Q18-56 24-38Q12-46 0-46Q10-32 14-26Q2-34 0-46z" fill="#2f6b4c"/></g>`;
+const star=(x,y,s=1,beam=0)=>`<g transform="translate(${x} ${y}) scale(${s})">${beam?`<path d="M0 0L-30 ${beam}H30z" fill="#ffe39a" opacity=".28"/>`:''}<circle r="22" fill="#ffe39a" opacity=".18"/><path d="M0-20L4-5 17 0 4 5 0 22-4 5-17 0-4-5z" fill="#ffe39a"/></g>`;
+const manger=(x,y,baby=1)=>`<g transform="translate(${x} ${y})">${baby?'<circle cy="-14" r="17" fill="#ffe39a" opacity=".35"/>':''}<path d="M-14-11h28L9 0H-9z" fill="#7a4a2a"/><path d="M-15-11q15-6 30 0z" fill="#e6b85c"/>${baby?`<ellipse cx="2" cy="-14" rx="10" ry="4.500" fill="#fff"/><circle cx="-7" cy="-15.500" r="4" fill="${skin}"/>`:''}</g>`;
+const stable=(x,w=110)=>`<g transform="translate(${x} 128)"><path d="M${-w/2} 0V-54H${w/2}V0z" fill="#a8683a"/><path d="M${-w/2} 0V-54H${w/2}V0z" fill="#ffd98a" opacity=".45"/><path d="M${-w/2-10}-50L0-90L${w/2+10}-50l-6 8L0-78L${-w/2-4}-42z" fill="#5a2a1a"/><path d="M${-w/2}-52h6V0h-6zM${w/2-6}-52h6V0h-6z" fill="#5a2a1a"/></g>`;
+const sky=(a='#17305c')=>`<rect width="276" height="162" fill="${a}"/><g fill="#fff">${Array.from({length:26},(_,i)=>`<circle cx="${i*73%276}" cy="${i*41%92}" r="${.6+i%3*.4}"/>`).join('')}</g>`;
+const land=(c,d='M0 118Q138 98 276 114V162H0z')=>`<path d="${d}" fill="${c}"/>`;
+// move from x0,y0 to x1,y1 between parts a and b of the scene; appear at part a
+const mv=(s,x0,y0,x1,y1,a=0,b=1,bob=2)=>`<g data-m="${[x0,y0,x1,y1,a,b,bob]}">${s}</g>`,ap=(s,a)=>`<g data-a="${a}">${s}</g>`;
+const mary=(x,y,o={})=>P(x,y,'#3b6fb5',{veil:'#8fb7e6',...o}),joseph=(x,y,o={})=>P(x,y,'#7a5232',{beard:1,staff:1,...o});
+const three=(o={})=>P(0,0,'#8c1329',{crown:1,beard:1,gift:'#ffd27a',...o})+P(-26,1,'#5b3a8c',{crown:1,gift:'#e6ecf7',...o})+P(-52,2,'#0e6a4e',{crown:1,beard:1,gift:'#c98a4b',...o});
+const shepherd=(x,c,o={})=>P(x,130,c,{veil:'#d9c7a8',staff:1,...o});
+const J=(x,y,o={})=>P(x,y,'#fff3ec',{veil:'#3a2015',beard:1,halo:1,...o});
+const film=[
+ ['','',sky()+land('#e6ecf7')+mv(star(0,0,1.1),138,-20,138,30,0,.3,0)+ap('<text x="138" y="82" text-anchor="middle" class="film">The Story of Jesus</text>',.2)+ap('<text x="138" y="102" text-anchor="middle" class="film2">From the manger to the empty tomb</text>',.35)],
+ ['Long ago, an angel came to Mary.','“Do not be afraid. You will have a son.”','<rect width="276" height="162" fill="#d9b48a"/><path d="M0 118h276v44H0z" fill="#a87a52"/><path d="M30 30h44v52H30z" fill="#6fa3d8"/><path d="M52 30v52M30 56h44" stroke="#8f6b48" stroke-width="3"/>'+mary(92,130,{kneel:1,s:1.3})+ap('<circle cx="196" cy="74" r="56" fill="#fff3c4" opacity=".55"/>',.15)+ap(mv(P(0,0,'#fff3ec',{wing:1,halo:1,flip:1,s:1.35}),200,60,196,116,.12,.4,3),.12)],
+ ['Mary and Joseph travelled to Bethlehem.','There was no room, only a stable.','<rect width="276" height="162" fill="#e88a5a"/><circle cx="216" cy="84" r="24" fill="#ffd98a"/>'+land('#c9704a','M0 100Q70 70 140 98T276 88V162H0z')+land('#b98a55')+palm(40,122)+palm(236,120)+mv(donkey+mary(-2,-12,{s:.95})+joseph(44,2),-50,128,196,128,0,1,2)],
+ ['That night, Jesus was born.','He slept in a manger, on soft hay.',sky()+land('#6d5a48')+star(138,16,.7,40)+stable(138,150)+mary(104,130,{kneel:1,s:1.15,halo:1})+joseph(178,130,{flip:1,s:1.15,halo:1})+manger(138,131)+`<g transform="translate(222 130) scale(-.9 .9)">${donkey}</g>`],
+ ['“I bring you good news of great joy!”','“Today your Savior has been born.”',sky('#2a4a86')+'<ellipse cx="138" cy="40" rx="130" ry="60" fill="#fff3c4" opacity=".4"/>'+land('#2f5a40')+shepherd(40,'#8c6a3a',{kneel:1})+shepherd(236,'#6b4a5a',{kneel:1,flip:1})+sheep(80,134)+sheep(200,134,-1)+mv(P(0,0,'#fff',{wing:1,halo:1,s:1.3}),138,40,138,96,0,.2,4)+ap(mv(P(0,0,'#ffe9c9',{wing:1,halo:1}),60,30,66,72,.4,.6,3)+mv(P(0,0,'#ffe9c9',{wing:1,halo:1,flip:1}),216,30,210,72,.4,.6,3),.4)+ap(P(22,58,'#fff',{wing:1,halo:1,s:.7})+P(254,58,'#fff',{wing:1,halo:1,s:.7}),.6)],
+ ['Wise men followed a star to find him.','They knelt before the newborn King.',sky()+land('#6d5a48')+star(204,14,.9,40)+stable(204,110)+mary(184,130,{kneel:1,halo:1})+joseph(236,130,{flip:1,halo:1})+manger(210,131)+`<g data-o=".55">${mv(three(),-10,130,146,130,0,.5,3)}</g>`+ap(`<g transform="translate(146 131)">${three({kneel:1})}</g>`,.55)],
+ ['Jesus grew up and was baptized.','God said, “This is my beloved Son.”','<rect width="276" height="162" fill="#8fc3e6"/>'+land('#c9a66b','M0 84Q70 66 140 82T276 74V162H0z')+palm(28,100)+palm(250,98)+'<path d="M0 104Q138 94 276 104V162H0z" fill="#3b7fb0"/>'+P(108,122,'#8c6a3a',{veil:'#3a2015',beard:1})+J(142,124)+'<path d="M0 116Q34 110 69 116T138 116T207 116T276 116V162H0z" fill="#4f95c6"/>'+ap('<path d="M142 0L112 84h60z" fill="#fff3c4" opacity=".6"/>',.45)+ap(mv('<path d="M0 0Q-16-14-22-4Q-12 0-6 6Q0 10 6 6Q12 0 22-4Q16-14 0 0z" fill="#fff"/>',142,10,142,56,.45,.75,3),.45)],
+ ['He healed the sick and loved the poor.','With five loaves, he fed thousands.','<rect width="276" height="162" fill="#a9d3ea"/><circle cx="236" cy="30" r="16" fill="#ffe39a"/>'+land('#7fae6a','M0 92Q70 66 150 86T276 78V162H0z')+land('#5f9455')+Array.from({length:9},(_,i)=>P(140+i*15,104+i%2*5,['#8c6a3a','#5b3a8c','#b3714a','#3b6fb5'][i%4],{s:.6,flip:1,veil:i%3?'':'#d9c7a8'})).join('')+J(70,130,{s:1.15})+P(112,130,'#b3714a',{kneel:1,flip:1,veil:'#d9c7a8'})+P(196,132,'#5b3a8c',{flip:1})+P(224,134,'#8c6a3a',{flip:1,beard:1})+ap('<g transform="translate(142 131)"><path d="M-15-9h30L10 0h-20z" fill="#8f6b48"/><g fill="#e6b85c"><ellipse cx="-8" cy="-11" rx="6" ry="3.500"/><ellipse cx="4" cy="-12" rx="6" ry="3.500"/><ellipse cx="-2" cy="-15" rx="6" ry="3.500"/></g></g>',.5)],
+ ['A storm came, and his friends were afraid.','“Peace, be still,” he said. And it was.',sky('#2a4a86')+'<circle cx="222" cy="32" r="14" fill="#fff3ec"/><path d="M0 108H276V162H0z" fill="#2f6a94"/><g data-o=".5"><rect width="276" height="162" fill="#2a3040"/><path d="M0 28Q40 8 80 26T160 24T276 20V0H0z" fill="#171b26"/><path d="M196 30l-12 22h9l-10 24" fill="none" stroke="#ffe39a" stroke-width="3"/><path d="M0 108Q23 88 46 108T92 108T138 108T184 108T230 108T276 108V162H0z" fill="#27485f"/></g>'+mv(P(-24,-6,'#8c6a3a',{s:.8,beard:1})+J(2,-6)+P(28,-6,'#5b3a8c',{s:.8,flip:1})+'<path d="M-52-14Q0 0 52-14Q44 12 28 12H-28Q-44 12-52-14z" fill="#7a4a2a"/>',138,116,138,117,0,1,5)+'<path d="M0 126Q34 120 69 126T138 126T207 126T276 126V162H0z" fill="#1f5276"/>'],
+ ['He rode into Jerusalem on a donkey.','The people sang, “Hosanna!”','<rect width="276" height="162" fill="#f2c48a"/>'+house(180,34,64,0)+house(216,56,82,0)+land('#d2a86f','M0 122H276V162H0z')+[20,48,76,150,176,246].map((x,i)=>P(x,120,['#8c6a3a','#5b3a8c','#b3714a','#3b6fb5'][i%4],{s:.85,flip:x>120})+`<path d="M${x+(x>120?-9:9)} 98q${x>120?-8:8}-18 ${x>120?-2:2}-30" fill="none" stroke="#2f6b4c" stroke-width="5" stroke-linecap="round"/>`).join('')+mv(donkey+J(-2,-12),-30,134,170,134,0,1,2)],
+ ['At supper, he shared bread and wine.','“Do this in memory of me.”','<rect width="276" height="162" fill="#4a2a1e"/><circle cx="138" cy="66" r="70" fill="#ffd98a" opacity=".22"/>'+[24,52,80,108,168,196,224,252].map((x,i)=>P(x,122,['#8c6a3a','#5b3a8c','#b3714a','#3b6fb5'][i%4],{beard:i%2,flip:x>138,veil:'#3a2015'})).join('')+J(138,122,{s:1.2})+'<path d="M8 104H268V112H8z" fill="#fff3ec"/><path d="M8 112H268V126H8z" fill="#d9c7a8"/><path d="M20 126v12M256 126v12" stroke="#7a4a2a" stroke-width="6"/><g fill="#e6b85c"><ellipse cx="118" cy="102" rx="11" ry="5"/><ellipse cx="60" cy="102" rx="7" ry="3.500"/><ellipse cx="214" cy="102" rx="7" ry="3.500"/></g><path d="M152 90h12q0 8-5 9v4h4v2h-10v-2h4v-4q-5-1-5-9z" fill="#ffd27a"/>'],
+ ['That night, he prayed in a garden.','“Father, your will be done.”',sky('#12234a')+'<circle cx="60" cy="30" r="15" fill="#fff3ec"/>'+land('#22463a')+[24,232,258].map(x=>`<g transform="translate(${x} 126)"><path d="M-3 0Q2-18-4-32h8Q4-16 5 0z" fill="#4a3324"/><ellipse cy="-42" rx="24" ry="17" fill="#2f5a40"/><ellipse cx="-8" cy="-47" rx="12" ry="8" fill="#3f6b4c"/></g>`).join('')+'<path d="M60 0L104 128h72z" fill="#fff3c4" opacity=".13"/><path d="M150 130q4-20 22-20t22 20z" fill="#6b6470"/>'+J(136,130,{kneel:1,s:1.3})],
+ ['He was arrested, though he did no wrong.','He carried his cross up the hill.','<rect width="276" height="162" fill="#c98a5e"/>'+land('#a86b45','M0 128Q120 122 200 84Q230 72 276 76V162H0z')+land('#8f5a3a','M0 136Q140 132 220 98Q240 90 276 90V162H0z')+P(34,136,'#8c1329',{staff:1})+P(60,136,'#3b6fb5',{veil:'#8fb7e6',kneel:1})+mv(`<path d="M-34 0L8-44" stroke="#4a2a18" stroke-width="6"/><path d="M-10-46L12-24" stroke="#4a2a18" stroke-width="6"/>`+J(0,0),84,136,190,110,0,1,2)],
+ ['Jesus died on the cross for our sins.','“Father, forgive them.”','<rect width="276" height="162" fill="#3a1626"/><path d="M0 70Q138 40 276 70V120H0z" fill="#8a3a3a"/><circle cx="138" cy="70" r="46" fill="#ffd98a" opacity=".35"/><path d="M0 132Q138 78 276 132V162H0z" fill="#1a0a12"/><g stroke="#1a0a12" stroke-linecap="square"><path d="M138 108V30M112 48H164" stroke-width="6"/><path d="M72 118V60M54 74H90M204 118V60M186 74H222" stroke-width="4.500"/></g><g fill="none" stroke="#e9cfb4" stroke-linecap="round"><path d="M116 47Q128 53 138 53Q148 53 160 47" stroke-width="3.500"/><path d="M138 54V88" stroke-width="7"/></g><circle cx="138" cy="44" r="5" fill="#e9cfb4"/><path d="M132 68h12v9h-12z" fill="#fff"/>'+P(96,122,'#3b6fb5',{veil:'#8fb7e6',kneel:1,s:.8})+P(180,122,'#8c6a3a',{kneel:1,flip:1,s:.8,veil:'#3a2015'})],
+ ['They laid him in a tomb of stone.','On the third day, the stone was moved.',sky('#1c2a52')+ap('<rect width="276" height="162" fill="#f2a56b"/><circle cx="40" cy="98" r="26" fill="#ffe39a"/>',.5)+land('#4a5a48')+'<path d="M74 130Q78 48 142 44Q214 46 224 130z" fill="#7d7680"/><path d="M180 60Q214 74 224 130H196Q200 90 180 60z" fill="#5f5966"/><path d="M118 130V96q20-24 40 0v34z" fill="#1a0a12"/>'+ap('<path d="M118 130V96q20-24 40 0v34z" fill="#fff3c4"/><path d="M118 130L40 150H236L158 130z" fill="#fff3c4" opacity=".4"/>',.72)+mv('<circle r="27" fill="#a39ba6"/><circle r="27" fill="none" stroke="#5f5966" stroke-width="3"/><path d="M-10-12l8 6M6 8l9 4" stroke="#5f5966" stroke-width="2"/>',138,106,196,106,.52,.8,0)],
+ ['The women came and found it empty.','“He is not here. He has risen!”','<rect width="276" height="162" fill="#f7c58f"/><circle cx="36" cy="60" r="22" fill="#ffe39a"/>'+land('#7fae6a')+'<path d="M112 130Q116 42 182 38Q252 42 262 130z" fill="#a39ba6"/><path d="M156 130V92q22-26 44 0v38z" fill="#fff3c4"/><circle cx="236" cy="106" r="25" fill="#8a828e"/>'+P(178,130,'#fff',{wing:1,halo:1,flip:1,s:1.15})+mv(mary(0,0)+P(-28,1,'#b3714a',{veil:'#f0d2b0'})+P(-54,0,'#5b3a8c',{veil:'#c9b3e6'}),10,132,108,132,0,.4,2)],
+ ['Jesus was alive! His friends saw him.','“I am with you always.”','<rect width="276" height="162" fill="#9fd0ee"/><circle cx="138" cy="56" r="74" fill="#fff3c4" opacity=".7"/><circle cx="138" cy="56" r="46" fill="#fff" opacity=".5"/>'+land('#6fa35f')+[26,54,82,194,222,250].map((x,i)=>P(x,132,['#8c6a3a','#5b3a8c','#b3714a','#3b6fb5'][i%4],{beard:i%2,flip:x>138,veil:i%3?'#3a2015':'#d9c7a8'})).join('')+mv(J(0,0,{s:1.45}),138,130,138,112,.55,1,0)],
+ ['','',sky('#8c1329')+'<circle cx="138" cy="34" r="30" fill="#ffe39a" opacity=".3"/><path d="M138 12V58M122 26H154" stroke="#ffe39a" stroke-width="6"/>'+ap('<text x="138" y="92" text-anchor="middle" class="film">He is risen</text>',.05)+ap('<text x="138" y="116" text-anchor="middle" class="film2">He did it all because God loves you.</text>',.25)+ap('<path transform="translate(138 138)" d="M0 14C-20 0-13-15-3-13q3 1 3 5q0-4 3-5c10-2 17 13-3 27z" fill="#ff8a9b"/>',.45)]];
+const t0film=()=>Math.min(filmAt,SC*film.length-1);
+let shown=-1,filmAt=0,filmRun=false;
+const showFilm=()=>{const f=t0film(),t=f,i=Math.floor(f/SC),u=f%SC/SC,root=$('film');
+ if(i!==shown){shown=i;root.innerHTML=film[i][2]+(film[i][0]?'<path d="M0 138h276v24H0z" fill="#10060a" opacity=".85"/><text id="cap" x="138" y="154.500" text-anchor="middle" class="cap"></text>':'');}
+ const cap=$('cap'),c=film[i][u<.5?0:1];if(cap&&cap.textContent!==c)cap.textContent=c;
+ root.querySelectorAll('[data-m]').forEach(e=>{const [x0,y0,x1,y1,a,b,bob]=e.dataset.m.split(',').map(Number),p=clamp((u-a)/(b-a)),q=ease(p),walk=p>0&&p<1||y0!==y1?1:0;
+  e.setAttribute('transform',`translate(${x0+(x1-x0)*(b-a>.9?p:q)} ${y0+(y1-y0)*q-Math.abs(Math.sin(t/(y0!==y1?900:300)))*bob*walk})`)});
+ root.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('opacity',clamp((u-e.dataset.a)/.06)));
+ root.querySelectorAll('[data-o]').forEach(e=>e.setAttribute('opacity',1-clamp((u-e.dataset.o)/.06)));
+ root.setAttribute('opacity',clamp(u*22)*clamp((1-u)*22));};
+// The story, in ms: walk from the house, Santa flies in, gift falls and opens, letter, kiss, walk home, movie
+const T={walk:6500,santa:6200,drop:10200,leave:11600,open:13000,note:13500,kiss:17000,back:21200,fold:24500,home:25200,room:31200,film:33000,end:33200};
+$('love').innerHTML=Array.from({length:9},(_,i)=>`<path d="M0 8C-20-6-13-21-3-19q3 1 3 5q0-4 3-5c10-2 17 13-3 27z" fill="${['#c81f3d','#ff8a9b','#fff3ec'][i%3]}" opacity="0"/>`).join('');
+const ease=u=>u*u*(3-2*u),clamp=u=>Math.max(0,Math.min(1,u)),part=(t,a,d)=>ease(clamp((t-a)/d));
+const put=(id,x,y,k=1,r=0)=>$(id).setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${k})`),show=(id,o)=>$(id).setAttribute('opacity',o);
+const bez=(a,c,b,u)=>[0,1].map(i=>(1-u)*(1-u)*a[i]+2*u*(1-u)*c[i]+u*u*b[i]);
+let now=0,right=1200,left=0,cabX=995,cabK=1,playing2=false;
+// phones see only the middle of the scene, so the house moves in beside the tree
+const place=()=>{const b=$('hero').getBoundingClientRect(),s=Math.max(b.width/1200,b.height/800);
+ right=600+b.width/2/s;left=600-b.width/2/s;const wide=right>=1112;cabK=wide?1:.58;cabX=wide?995:right-70;
+ $('cabin').setAttribute('transform',`translate(${cabX} 610) scale(${cabK}) translate(-995 -610)`);pose(now);};
+const pose=t=>{now=t;
+ // walk from the front door to the tree
+ const door=[cabX+23*cabK,612],k0=.38*cabK,back=clamp((t-T.home)/5800),w=back>0?1-back:clamp(t/T.walk),p=w*(.6+.4*w),moving=t>0&&w>0&&w<1;
+ const [x,y]=bez(door,[door[0]-10,730],[716,737],p),k=k0+(1-k0)*p;
+ $('pair').setAttribute('transform',`translate(${x} ${y}) scale(${k}) translate(-716 -737)`);
+ const sw=moving?Math.sin(t/150)*Math.min(1,w*14,(1-w)*14):0;
+ // look up and wave at Santa
+ const up=part(t,T.santa+900,500)*(1-part(t,T.open-600,500)),wave=Math.sin(t/110)*16*up,hop=Math.abs(Math.sin(t/190))*7*up;
+ const l=part(t,T.kiss,900)*(1-part(t,T.back,900));
+ $('s1').setAttribute('transform',`translate(${5*l} ${-Math.abs(sw)*5-hop}) rotate(${sw*4+4.5*l} 678 737)`);
+ $('s2').setAttribute('transform',`translate(${-5*l} ${-Math.abs(sw)*4-hop}) rotate(${sw*4-4.5*l} 754 737)`);
+ $('scarf').setAttribute('transform',`translate(716 ${-Math.abs(sw)*4.5-hop}) scale(${1-.26*l} 1) translate(-716 0)`);
+ $('arm1').setAttribute('transform',`rotate(${32*up+wave} 650 692)`);$('arm2').setAttribute('transform',`rotate(${-12*up-wave*.6} 778 696)`);
+ document.querySelectorAll('.eye').forEach(e=>e.setAttribute('transform',`translate(0 ${-4*up})`));
+ // turning round: faces and buttons slide out of sight, leaving their backs
+ const turn=part(t,T.home-700,700);
+ document.querySelectorAll('.front').forEach(e=>{e.setAttribute('transform',`translate(${24*turn} 0)`);e.setAttribute('opacity',clamp(1-turn*1.5))});
+ show('tail',clamp(turn*2-1));
+ $('pair').classList.toggle('kissing',l>.8);
+ // Santa: in from the right, slows above the snowmen, away over the tree
+ const sk=right>=1112?1:.72,P=[right>=1112?790:730,right>=1112?400:430],a=clamp((t-T.santa)/(T.drop-T.santa)),b=clamp((t-T.leave)/3600);
+ const q=b>0?bez(P,[P[0]-150,P[1]+50],[left-120,60],b*b):bez([right+260,70],[P[0]+160,P[1]-60],P,1-(1-a)**2);
+ put('santa',q[0],q[1]+Math.sin(t/260)*5,sk,b>0?8*b:-4*(1-a));show('santa',a>0&&b<1?1:0);
+ // the gift falls, lands, opens
+ const f=clamp((t-T.drop)/2000),g=f*f;put('drop',P[0]+10+(716-P[0]-10)*f+Math.sin(f*9)*14*(1-f),P[1]+20+(752-P[1]-20)*g,.75+.25*f,Math.sin(f*8)*14*(1-f));const gone=1-part(t,T.fold,700);show('drop',f>0?gone:0);
+ const o=part(t,T.open,500);put('droplid',40*o,8*o,1,30*o);
+ // the letter rises out of it
+ const n=part(t,T.note,1300),nx=Math.min(790,right-150);put('note',716+(nx-716)*n,715+(462-715)*n,.08+.92*n);show('note',Math.min(1,n*5)*gone);
+ [...$('love').children].forEach((h,i)=>{const p=(t-T.kiss-700-i*330)/2300,on=p>0&&p<1;
+  h.setAttribute('opacity',on?Math.min(1,p*6,(1-p)*2.5):0);
+  if(on)h.setAttribute('transform',`translate(${716+Math.sin(i*2.4)*170*p+Math.sin(p*7+i)*6} ${606-p*150}) scale(${.6+p*.7})`);});
+ // inside: the TV comes on and the film loops
+ const inn=part(t,T.room,1200);$('room').setAttribute('display',inn?'inline':'none');show('room',inn);$('snow').style.opacity=1-inn;
+ if(inn){const cx=innerWidth>=1000?780:600;$('cosy').setAttribute('transform',`translate(${cx} 0)`);
+  $('xmas').setAttribute('transform',left<cx-345?'translate(-270 700) scale(.9)':'translate(-150 694) scale(.68)');
+  show('play',filmRun?0:1);$('dark').setAttribute('opacity',filmAt?.55:1);showFilm();
+  show('tvglow',filmRun?.65+.12*Math.sin(t/170)+.1*Math.sin(t/410):.2);
+  const s=1+.08*Math.sin(t/130);$('fire').setAttribute('transform',`translate(0 688) scale(1 ${s}) translate(0 -688)`);
+  const lean=part(t,T.film+500,1500);$('h1').setAttribute('transform',`rotate(${6*lean+Math.sin(t/1100)} -38 650)`);$('h2').setAttribute('transform',`rotate(${-7*lean+Math.sin(t/1100)} 34 650)`);}
+};
+place();addEventListener('resize',place);
+let run=0;
+const stop=()=>{run++;playing2=false;filmAt=0;filmRun=false;pose(0);filmSound()};
+const stroll=()=>{if(playing2)return;$('said').textContent='';playing2=true;const me=++run,t0=performance.now();let told=0,was=t0;
+ const step=n=>{if(me!==run)return;const t=Math.max(0,n-t0);
+  if(filmRun){filmAt+=Math.max(0,n-was);if(filmAt>=SC*film.length){filmAt=0;filmRun=false}}was=n;
+  pose(t);filmSound();
+  if(!told&&t>T.note+1300){told=1;$('said').textContent='Santa’s gift holds a letter from God. It says: Elbi and Tsega, God Loves You.'}
+  if(t>=T.end)playing2=false;requestAnimationFrame(step)};requestAnimationFrame(step);};
+// tapping the tree or the button switches the lights; lighting it starts the story
+// the little tree indoors has its own lights; inside, the button works that tree
+$('xbulbs').innerHTML=[[0,-158],[-14,-134],[16,-128],[-32,-108],[2,-104],[33,-106],[-20,-78],[18,-74],[-46,-52],[-8,-48],[30,-46],[58,-54],[-58,-20],[-28,-16],[4,-14],[36,-15],[62,-20]].map(([x,y],i)=>`<g style="--c:${cols[i%4]}"><circle class="ih" cx="${x}" cy="${y}" r="10" fill="${cols[i%4]}"/><circle class="ib" cx="${x}" cy="${y}" r="4.500"/></g>`).join('');
+const little=()=>{const on=$('xmas').classList.toggle('on');$('light').textContent=on?'Dim the lights':'Light the tree';$('light').ariaPressed=on;};
+$('xmas').onclick=little;
+$('xmas').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();little()}};
+const flip=()=>{if($('room').getAttribute('display')==='inline'){little();return}const on=!$('hero').classList.contains('lit');lights(on);if(on){wake();stroll()}else if(!playing2)stop();};
+const go=()=>{lights(true);wake();stroll()};
+$('light').onclick=$('treeall').onclick=flip;
+// tap the screen to play, tap again to pause; the film never starts by itself
+$('tv').onclick=()=>{wake();filmRun=!filmRun;if(filmRun&&!filmAt)filmAt=1};
+const leave=()=>{stop();$('xmas').classList.add('on');lights(true)};
+$('leave').onclick=leave;
+$('leave').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();leave()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&filmRun){filmRun=false;filmSound()}});
+$('cabin').onclick=$('pair').onclick=go;
+$('pair').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
+
+// music box: Silent Night (public domain), [semitones from C5, eighth notes]
+const a=[[7,3],[9,1],[7,2],[4,6]],b=[[9,4],[9,2],[12,3],[11,1],[9,2]];
+const tune=[...a,...a,[14,4],[14,2],[11,6],[12,4],[12,2],[7,6],...b,...a,...b,...a,[14,4],[14,2],[17,3],[14,1],[11,2],[12,6],[16,6],[12,2],[7,2],[4,2],[7,3],[5,1],[2,2],[0,12]];
+let ac,out,songOut,filmOut,next=0,k=0,playing=false,inFilm=false,muted=false,reel=-1;
+// sound may only start from a tap, so every tap that starts something wakes it
+const wake=()=>{try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination);songOut=ac.createGain();songOut.connect(out);}ac.resume();return true}catch{return false}};
+const fadeTo=(g,v)=>g&&g.gain.setTargetAtTime(v,ac.currentTime,.12);
+const label=()=>{$('music').textContent=inFilm?(muted?'Movie sound on':'Mute movie'):playing?'Pause music':'Play music';$('music').ariaPressed=inFilm?!muted:playing;};
+const note=(to,hz,t,len,v,type='sine',att=.01)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0004,t+len);o.connect(g).connect(to);o.start(t);o.stop(t+len+.05);};
+const pluck=(s,t,v)=>{for(const [m,q] of [[1,v],[3,v*.18]])note(songOut,523.25*2**(s/12)*m,t,2,q);};
+setInterval(()=>{if(!playing||inFilm||!ac)return;next=Math.max(next,ac.currentTime+.05);while(next<ac.currentTime+1.5){const [s,d]=tune[k];pluck(s,next,.16);if(d>3)pluck(s-12,next+.3,.05);next+=d*.3;k=(k+1)%tune.length;}},250);
+$('music').onclick=()=>{if(!wake()){$('music').textContent='Sound unavailable';return}
+ if(inFilm){muted=!muted;fadeTo(filmOut,muted?0:1)}else{playing=!playing;fadeTo(songOut,playing?1:0)}label();};
+
+// the film's soundtrack: old public-domain carols as [semitones from C4, beats], with their chords
+const chord={C:[-12,0,4,7],Am:[-15,-3,0,4],G:[-17,-5,-1,2],F:[-19,-3,0,5],E:[-20,-4,-1,4],Em:[-20,-5,-1,4],B:[-13,-6,-1,3],D:[-22,-3,2,6],Gm:[-17,-5,-2,2],C7:[-12,-2,0,4]};
+const ch=s=>s.split(' ').map(x=>{const [n,d]=x.split(':');return [n,+d]});
+const green=[[9,1],[12,2],[14,1],[16,1.5],[17,.5],[16,1],[14,2],[11,1],[7,1.5],[9,.5],[11,1],[12,2],[9,1],[9,1.5],[8,.5],[9,1],[11,2],[8,1],[4,2],[9,1],[12,2],[14,1],[16,1.5],[17,.5],[16,1],[14,2],[11,1],[7,1.5],[9,.5],[11,1],[12,1.5],[11,.5],[9,1],[8,1.5],[6,.5],[8,1],[9,6]];
+const greenB=[[19,3],[19,1.5],[18,.5],[16,1],[14,2],[11,1],[7,1.5],[9,.5],[11,1],[12,2],[9,1],[9,1.5],[8,.5],[9,1],[11,2],[8,1],[4,3],[19,3],[19,1.5],[18,.5],[16,1],[14,2],[11,1],[7,1.5],[9,.5],[11,1],[12,1.5],[11,.5],[9,1],[8,1.5],[6,.5],[8,1],[9,6]];
+const noel=[[4,.5],[2,.5],[0,1.5],[2,.5],[4,.5],[5,.5],[7,2],[9,.5],[11,.5],[12,1],[11,1],[9,1],[7,2],[9,.5],[11,.5],[12,1],[11,1],[9,1],[7,1],[9,1],[11,1],[12,1],[7,1],[5,1],[4,3]];
+const gl=[[12,2],[14,.5],[12,.5],[10,.5],[9,.5],[10,2],[12,.5],[10,.5],[9,.5],[7,.5],[9,2],[10,.5],[9,.5],[7,.5],[5,.5],[7,1.5],[0,.5],[0,2],[5,1],[7,1],[9,1],[10,1]],gloria=[...gl,[9,2],[7,2],...gl,[9,2],[7,1],[5,5]];
+const an=[[9,1],[9,1],[9,1],[12,1],[12,1.5],[10,.5],[9,2],[9,1],[7,1],[9,1],[12,1],[9,1.5],[7,.5],[5,2]],angels=[...an,...an];
+const kl=[[11,2],[9,1],[7,2],[4,1],[6,1],[7,1],[6,1],[4,3]],kings=[...kl,...kl,[7,2],[7,1],[9,2],[9,1],[11,2],[11,1],[14,1],[12,1],[11,1],[9,1],[11,1],[9,1],[7,2],[6,1],[4,6]];
+const joy=[[12,2],[11,1.5],[9,.5],[7,3],[5,1],[4,2],[2,2],[0,3],[7,1],[9,3],[9,1],[11,3],[11,1],[12,6]];
+const jl=[[7,1],[4,1],[4,1],[2,1],[4,1],[7,1],[7,2]],jesusLoves=[...jl,[9,1],[9,1],[12,1],[9,1],[9,1],[7,1],[7,2],...jl,[9,1],[9,1],[7,1],[0,1],[4,1],[2,1],[0,2]];
+const am=[[7,2],[11,.5],[7,.5],[11,2],[9,1],[7,2],[4,1],[2,2],[2,1],[7,2],[11,.5],[7,.5],[11,2],[9,1]],grace1=[[2,1],...am,[14,5]],grace2=[[11,1],[14,2],[11,.5],[7,.5],...am.slice(3),[7,5]];
+const abide1=[[4,2],[4,1],[2,1],[0,2],[7,2],[9,1],[7,1],[7,1],[5,1],[4,4],[4,2],[5,1],[7,1],[9,2],[7,2],[5,1],[2,1],[4,1],[6,1],[7,4]];
+const abide2=[[4,2],[4,1],[2,1],[0,2],[7,2],[7,1],[5,1],[5,1],[4,1],[2,4],[2,2],[4,1],[5,1],[4,1],[2,1],[0,1],[5,1],[4,2],[2,2],[0,4]];
+const cJL=ch('C:4 C:4 F:4 C:4 C:4 C:4 F:2 C:2 C:1 G:1 C:2'),cGr1=ch('G:3 G:3 C:3 G:3 G:3 G:3 D:5'),cGr2=ch('G:3 G:3 C:3 G:3 G:3 D:3 G:5'),cA1=ch('C:4 C:4 F:1 C:1 G:2 C:4 C:4 F:2 C:2 F:2 D:2 G:4'),cA2=ch('C:4 C:4 C:1 F:2 C:1 G:4 G:4 C:3 F:1 C:2 G:2 C:4');
+const cG=ch('Am:6 G:6 Am:6 E:6 Am:6 G:6 Am:3 E:3 Am:6'),cGB=ch('C:6 G:6 Am:6 E:6 C:6 G:6 Am:3 E:3 Am:6'),cN=ch('C:3 C:3 F:3 C:3 F:3 G:3 C:3 C:3'),cA=ch('F:4 C7:2 F:2 F:4 F:4 F:4 C7:2 F:2 F:4 F:4'),
+ cGl=ch('F:4 Gm:4 F:4 C:4 F:4 F:2 C:2 F:4 Gm:4 F:4 C:4 F:4 F:2 C:1 F:5'),cK=ch('Em:3 Em:3 B:3 Em:3 Em:3 Em:3 B:3 Em:3 G:3 D:3 G:3 G:3 D:3 Em:2 B:1 Em:6'),cS=ch('C:6 C:6 C:6 C:6 G:6 G:6 C:6 C:6 F:6 F:6 C:6 C:6'),cJ=ch('C:4 C:4 C:2 G:2 C:4 F:4 G:4 C:6');
+// per scene: tune, chords, seconds per beat, beats before the first chord, extra sound
+const N=[noel,cN,.88,1],GR=[green,cG,.44,1],GB=[greenB,cGB,.44,0],KI=[kings,cK,.45,0];
+const JL=[jesusLoves,cJL,.66,0],G1=[grace1,cGr1,.86,1],G2=[grace2,cGr2,.86,1];
+const score=[[...N,'star'],[...GR,'star'],[...GB,''],[tune.slice(0,23),cS,.3,0,''],[gloria,cGl,.42,0,'star'],[...KI,''],[...G2,'glow'],[...JL,''],[...GR,'storm'],[angels,cA,.66,0,''],[abide1,cA1,.67,0,''],[...GB,''],[abide2,cA2,.67,0,''],[...G1,''],[...G2,'glow'],[gloria,cGl,.42,0,'star'],[joy,cJ,.64,0,'end'],[...JL,'star']];
+// a warm room for the film: gentle low-pass, a little echo, and a limiter so nothing is ever harsh
+let hall;
+const makeHall=()=>{hall=ac.createGain();const soft=ac.createBiquadFilter(),wet=ac.createGain(),rev=ac.createConvolver(),lim=ac.createDynamicsCompressor();
+ soft.type='lowpass';soft.frequency.value=3600;const len=ac.sampleRate*2.2|0,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<len;i++){y+=(Math.random()*2-1-y)*.35;d[i]=y*(1-i/len)**3}}
+ rev.buffer=ir;wet.gain.value=.3;lim.threshold.value=-14;lim.ratio.value=4;lim.attack.value=.01;lim.release.value=.3;
+ hall.connect(soft);soft.connect(lim);soft.connect(rev);rev.connect(wet);wet.connect(lim);lim.connect(out);};
+const silence=()=>{if(filmOut){const g=filmOut;filmOut=null;fadeTo(g,0);setTimeout(()=>g.disconnect(),1500)}reel=-1};
+const filmSound=()=>{const on=filmAt>0;
+ if(on!==inFilm){inFilm=on;if(ac)fadeTo(songOut,on||!playing?0:1);label();}
+ if(!filmRun||!ac){if(reel>=0)silence();return}
+ const n=Math.floor(filmAt/SC);if(n===reel||n>=film.length)return;
+ silence();reel=n;if(!hall)makeHall();
+ const F=filmOut=ac.createGain();F.gain.value=muted?0:1;F.connect(hall);
+ const zero=ac.currentTime+.08-(filmAt-n*SC)/1000,hz=s=>261.63*2**(s/12),at=(s,fn)=>{const w=zero+s;if(w>=ac.currentTime)fn(w)};
+ const bell=(s,w,len,v)=>{note(F,hz(s),w,len+1.1,v,'sine',.018);note(F,hz(s)*2,w,len+.6,v*.22,'sine',.012);note(F,hz(s)*3,w,.5,v*.07,'sine',.008)};
+ const [song,chords,beat,lead,fx]=score[n];let b=.7;
+ for(const [s,d] of song){const len=d*beat;at(b,w=>bell(s,w,len,.24));b+=len;}
+ let c=.7+lead*beat;for(const [name,d] of chords){const len=d*beat;chord[name].forEach((s,i)=>at(c+i*.05,w=>note(F,hz(s),w,len+.9,i?.05:.11,'sine',.09)));
+  if(len>1.6)chord[name].slice(1).forEach((s,i)=>at(c+len/2+i*.05,w=>note(F,hz(s),w,len/2+.7,.035,'sine',.09)));c+=len;}
+ const shine=s0=>[12,16,19,24].forEach((s,i)=>at(s0+i*.2,w=>note(F,hz(s+12),w,2.4,.018,'sine',.03)));
+ if(fx==='star')shine(3.5);if(fx==='glow')shine(14.8);
+ if(fx==='storm')[1.5,4.8,8.4].forEach(s=>at(s,w=>{note(F,62,w,2.6,.22,'triangle',.15);note(F,47,w+.2,3,.2,'triangle',.3)}));
+ if(fx==='end')[0,7,12,16,19].forEach((s,i)=>at(20+i*.2,w=>bell(s,w,2.2,.1)));
+};
+
+// kisses
+$('kiss').onclick=()=>{const r=$('kiss').getBoundingClientRect();
+ for(let i=0;i<16;i++){const h=document.createElement('div');h.className='fly';
+  h.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 22C-4 11 2 1 8 3q3 1 4 4q1-3 4-4c6-2 12 8-4 19z" fill="'+['#ff8a9b','#fff3ec','#ffd27a'][i%3]+'"/></svg>';
+  h.style.left=r.left+r.width/2-13+'px';h.style.top=r.top+r.height/2+'px';document.body.append(h);
+  const x=(Math.random()-.5)*300,y=-60-Math.random()*220;
+  h.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${calm?x/2:x}px,${calm?y/2:y}px) scale(1.3)`,opacity:0}],{duration:1500+Math.random()*900,easing:'ease-out'}).onfinish=()=>h.remove();}};
+
+// snowfall
+if(!calm){const c=$('snow'),x=c.getContext('2d');let W,H;
+ const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
+ const f=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.6,p:Math.random()*7}));let last=0;
+ const tick=t=>{const dt=Math.min(t-last,50);last=t;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,243,236,.85)';x.beginPath();
+  for(const s of f){s.y+=dt*s.r*.000028;if(s.y>1.02){s.y=-.02;s.x=Math.random()}const px=s.x*W+Math.sin(t/1600+s.p)*14,py=s.y*H;x.moveTo(px+s.r,py);x.arc(px,py,s.r,0,7);}
+  x.fill();requestAnimationFrame(tick)};requestAnimationFrame(tick);}
+}
+</script>
+</body>
+</html>
