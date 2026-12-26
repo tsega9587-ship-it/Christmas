@@ -46,8 +46,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .glow,#shade,#drop,#note,#santa,ellipse{pointer-events:none}
 #shade{opacity:.42;transition:opacity 1s}.lit #shade{opacity:0}
 
-#tv,#leave{cursor:pointer}#xmas{cursor:pointer;outline:none}#xmas:focus-visible{outline:3px solid #ffd27a}.ib{fill:#4b7a62;transition:fill .4s}.ih,.aura{opacity:0;transition:opacity .8s}.top{fill:#8d6b43;transition:fill .6s}.on .ib{fill:var(--c)}.on .ih{opacity:.5}.on .aura{opacity:1}.on .top{fill:#ffe39a}.film{font:27px "Berkshire Swash",Georgia,serif;fill:#fff3ec}.film2{font:14px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}.tap{font:700 17px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}.cap{font:13px "Nunito Sans",system-ui,sans-serif;fill:#fff}.hint{font:15px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}
-.nname{font:25px "Berkshire Swash",Georgia,serif;fill:#3d0a16}.nsmall{font:17px "Nunito Sans",system-ui,sans-serif;fill:#3d0a16}.nbig{font:33px "Berkshire Swash",Georgia,serif;fill:#8c1329}
+#tv,#leave{cursor:pointer}#xmas{cursor:pointer;outline:none}#xmas:focus-visible{outline:3px solid #ffd27a}.ib{fill:#4b7a62;transition:fill .4s}.ih,.aura{opacity:0;transition:opacity .8s}.top{fill:#8d6b43;transition:fill .6s}.on .ib{fill:var(--c)}.on .ih{opacity:.5}.on .aura{opacity:1}.on .top{fill:#ffe39a}.film{font:27px "Berkshire Swash",Georgia,serif;fill:#fff3ec}.film2{font:15px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}.tap{font:700 17px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}.cap{font:14px "Nunito Sans",system-ui,sans-serif;fill:#fff}.hint{font:17px "Nunito Sans",system-ui,sans-serif;fill:#fff3ec}
+.nname{font:25px "Berkshire Swash",Georgia,serif;fill:#3d0a16}.nsmall{font:20px "Nunito Sans",system-ui,sans-serif;fill:#3d0a16}.nbig{font:33px "Berkshire Swash",Georgia,serif;fill:#8c1329}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 .letter{background:var(--snow);color:var(--ink);padding:clamp(56px,8vw,104px) 20px}
@@ -78,6 +78,20 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .end p{margin:12px auto 0;max-width:32em}
 .fly{position:fixed;z-index:6;pointer-events:none;width:26px;height:26px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* larger, easier to read text */
+body{font-size:19px}
+h1{font-size:clamp(41px,7vw,60px)}
+h2{font-size:clamp(35px,5.4vw,58px)}
+.say{padding-top:28px;max-width:700px}
+.say p{font-size:clamp(18px,2.8vw,22px);line-height:1.5}
+.pill{font-size:clamp(17px,2.4vw,20px);min-height:52px}
+.letter div{max-width:900px}
+.letter p{font-size:clamp(21px,2.3vw,28px)}
+.letter .sign{font-size:clamp(34px,4vw,50px)}
+.gifts>p,.end p{font-size:clamp(19px,2vw,24px)}
+.note{font-size:clamp(17px,1.7vw,21px)}
+.gift b{font-size:clamp(20px,2vw,26px)}
+@media(min-width:1000px){.hero{min-height:max(100svh,600px)}.say{width:31vw;max-width:520px;top:12%}h1{font-size:clamp(54px,5.4vw,88px)}.say p{font-size:clamp(20px,1.75vw,28px)}.pill{font-size:clamp(18px,1.5vw,23px)}}
 </style>
 </head>
 <body>
@@ -172,12 +186,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
    <g id="xmas" class="on" role="button" tabindex="0" aria-label="Switch the little tree's lights"><ellipse class="aura" cy="-95" rx="150" ry="140" fill="url(#warm)"/><use href="#pine" fill="#1d7659"/><g id="xbulbs"></g><path class="top" d="M0-212l6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1z"/></g>
    <ellipse id="tvglow" cy="430" rx="260" ry="190" fill="url(#warm)"/>
    <path d="M-110 520h220v26h-220z" fill="#7a2a2c"/><path d="M-20 500h40v22h-40z" fill="#1a0409"/>
-   <rect x="-148" y="322" width="296" height="182" rx="10" fill="#1a0409"/>
+   <g id="tvbox"><rect x="-148" y="322" width="296" height="182" rx="10" fill="#1a0409"/>
    <svg id="tv" x="-138" y="332" width="276" height="162" viewBox="0 0 276 162">
     <rect width="276" height="162" fill="#2b0a16"/>
     <g id="film"></g>
     <g id="play"><rect id="dark" width="276" height="162" fill="#2b0a16"/><circle cx="138" cy="72" r="30" fill="#fff3ec"/><path d="M129 56l26 16-26 16z" fill="#c81f3d"/><text x="138" y="130" text-anchor="middle" class="tap">Tap to play the movie</text></g>
-   </svg>
+   </svg></g>
    <ellipse cy="744" rx="230" ry="25" fill="#c81f3d"/><ellipse cy="744" rx="205" ry="18" fill="none" stroke="#ffd27a" stroke-width="4"/>
    <g id="h1"><circle cx="-38" cy="606" r="34" fill="#fff"/><path d="M-72 586h68v-8h-13v-38h-42v38h-13z" fill="#24030e"/><path d="M-59 566h42v12h-42z" fill="#c81f3d"/></g>
    <g id="h2"><circle cx="34" cy="612" r="30" fill="#fff"/><path d="M4 602Q6 562 34 562T64 602z" fill="#0e6a4e"/><rect x="0" y="594" width="68" height="13" rx="6" fill="#fff3ec"/><circle cx="34" cy="558" r="10" fill="#fff3ec"/></g>
@@ -344,6 +358,7 @@ const pose=t=>{now=t;
  // inside: the TV comes on and the film loops
  const inn=part(t,T.room,1200);$('room').setAttribute('display',inn?'inline':'none');show('room',inn);$('snow').style.opacity=1-inn;
  if(inn){const cx=innerWidth>=1000?780:600;$('cosy').setAttribute('transform',`translate(${cx} 0)`);
+  $('tvbox').setAttribute('transform',`translate(0 504) scale(${cx>600?1.3:1.13}) translate(0 -504)`);
   $('xmas').setAttribute('transform',left<cx-345?'translate(-270 700) scale(.9)':'translate(-150 694) scale(.68)');
   show('play',filmRun?0:1);$('dark').setAttribute('opacity',filmAt?.55:1);showFilm();
   show('tvglow',filmRun?.65+.12*Math.sin(t/170)+.1*Math.sin(t/410):.2);
